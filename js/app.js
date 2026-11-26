@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = "51913449186"; // Cambia por tu número de Perú (51 + 9 dígitos)
+const WHATSAPP_PHONE = "51913449186";
 const emo = (hex) => String.fromCodePoint(hex);
 
 const products = [
@@ -116,21 +116,21 @@ function renderProducts() {
   $("productGrid").innerHTML = list
     .map(
       (p) => `
-    <article class="bg-white rounded-3xl border border-slate-100 overflow-hidden group">
+    <article class="bg-white rounded-3xl border border-slate-100 overflow-hidden group min-w-0">
       <button class="w-full text-left" onclick="quickView(${p.id})">
-        <div class="${p.color} aspect-square grid place-items-center text-7xl sm:text-8xl relative">
+        <div class="${p.color} aspect-square grid place-items-center text-6xl sm:text-8xl relative">
           <span class="group-hover:scale-110 transition duration-300">${p.emoji}</span>
           <span class="absolute top-3 left-3 bg-white/80 backdrop-blur rounded-full px-2 py-1 text-[10px] font-bold text-slate-600">${p.age === "10+" ? "+10" : p.age} años</span>
         </div>
-        <div class="p-4">
+        <div class="p-3.5 sm:p-4">
           <p class="text-[11px] text-brand font-bold uppercase tracking-wide">${p.category}</p>
           <h3 class="font-bold mt-1 line-clamp-2 min-h-[40px] text-sm sm:text-base">${p.name}</h3>
           <p class="text-xs text-emerald-600 font-medium mt-2">● ${p.stock < 7 ? `Últimas ${p.stock} unidades` : "En stock"}</p>
           <p class="text-lg font-extrabold mt-3">${money(p.price)}</p>
         </div>
       </button>
-      <div class="px-4 pb-4">
-        <button class="w-full bg-ink hover:bg-brand text-white rounded-xl py-2.5 text-sm font-bold transition" onclick="addToCart(${p.id})">Agregar al carrito</button>
+      <div class="px-3.5 sm:px-4 pb-4">
+        <button class="w-full bg-ink hover:bg-brand text-white rounded-xl py-2.5 text-xs sm:text-sm font-bold transition" onclick="addToCart(${p.id})">Agregar al carrito</button>
       </div>
     </article>
   `,
@@ -171,7 +171,7 @@ function renderCart() {
           (x) => `
     <div class="flex gap-3 py-4 border-b border-slate-100">
       <div class="${x.product.color} w-16 h-16 rounded-2xl grid place-items-center text-3xl shrink-0">${x.product.emoji}</div>
-      <div class="flex-1">
+      <div class="flex-1 min-w-0">
         <p class="font-bold text-sm">${x.product.name}</p>
         <p class="text-sm text-slate-500 mt-1">${money(x.product.price)}</p>
         <div class="flex items-center gap-3 mt-2">

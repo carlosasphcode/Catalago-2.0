@@ -1,38 +1,258 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juguetería Nube — Juega, aprende, crece</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: { colors: { ink: '#172033', cloud: '#F8FAFC', brand: '#2563EB', tangerine: '#F97316', yape: '#742284' }, fontFamily: { sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui'], display: ['Fredoka', 'ui-sans-serif'] } } }
-    };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body class="bg-cloud">
-  <div class="bg-ink text-white text-center text-xs font-semibold py-2 px-4">🚚 Envíos a todo el Perú · Delivery gratis en Lima desde S/ 150</div>
-  <header class="bg-white border-b border-slate-100 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
-      <a href="#" class="flex items-center gap-2 shrink-0" aria-label="Juguetería Nube inicio"><span class="w-10 h-10 bg-brand rounded-2xl grid place-items-center text-xl shadow-lg shadow-blue-200">✦</span><span class="display text-2xl font-semibold tracking-tight">nube<span class="text-tangerine">.</span></span></a>
-      <div class="hidden md:flex flex-1 max-w-xl mx-auto relative"><span class="absolute left-4 top-3.5 text-slate-400">⌕</span><input id="search" class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 pl-11 pr-4 text-sm" placeholder="Busca juguetes, juegos o regalos..." /></div>
-      <button id="cartButton" class="relative ml-auto bg-ink text-white rounded-2xl px-4 py-3 font-semibold text-sm hover:bg-slate-700 transition">🛒 <span class="hidden sm:inline">Mi carrito</span><span id="cartCount" class="absolute -top-2 -right-2 bg-tangerine text-white text-xs w-6 h-6 rounded-full grid place-items-center">0</span></button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juguetería Nube — Juega, aprende, crece</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#172033",
+              cloud: "#F8FAFC",
+              brand: "#2563EB",
+              tangerine: "#F97316",
+              yape: "#742284",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "ui-sans-serif", "system-ui"],
+              display: ["Fredoka", "ui-sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-cloud">
+    <div class="bg-ink text-white text-center text-xs font-semibold py-2 px-4">
+      Envíos a todo el Perú · Delivery gratis en Lima desde S/ 150
     </div>
-    <div class="md:hidden px-4 pb-4 relative"><span class="absolute left-8 top-3 text-slate-400">⌕</span><input id="searchMobile" class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 pl-10 pr-4 text-sm" placeholder="Buscar juguetes..." /></div>
-  </header>
-  <main>
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8"><div class="bg-gradient-to-br from-blue-50 via-white to-orange-50 rounded-[2rem] p-7 sm:p-12 overflow-hidden relative"><div class="max-w-xl relative z-10"><p class="text-brand font-bold text-sm mb-4">JUEGA SIN LÍMITES</p><h1 class="display text-4xl sm:text-6xl leading-[1.05] font-semibold mb-5">Ideas que hacen crecer su mundo<span class="text-tangerine">.</span></h1><p class="text-slate-600 text-base sm:text-lg mb-7 max-w-md">Juguetes seleccionados para imaginar, descubrir y compartir momentos increíbles.</p><a href="#catalogo" class="inline-flex items-center gap-2 bg-brand hover:bg-blue-700 text-white font-bold rounded-2xl px-5 py-3 transition">Ver colección <span>→</span></a></div><div class="absolute right-[-35px] bottom-[-45px] text-[190px] sm:text-[250px] opacity-20 rotate-12">🧸</div><div class="absolute right-[18%] top-10 text-5xl rotate-12">✦</div><div class="absolute right-8 top-20 text-3xl text-tangerine">●</div></div></section>
-    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20"><div class="flex flex-col lg:flex-row gap-5 items-start lg:items-center justify-between mb-7"><div><p class="text-tangerine font-bold text-sm">PARA CADA AVENTURA</p><h2 class="display text-3xl sm:text-4xl font-semibold mt-1">Encuentra su próximo favorito</h2></div><div class="flex gap-3 w-full lg:w-auto"><select id="ageFilter" class="flex-1 lg:w-48 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"><option value="">Todas las edades</option><option value="0-2">0–2 años</option><option value="3-5">3–5 años</option><option value="6-9">6–9 años</option><option value="10+">+10 años</option></select><select id="categoryFilter" class="flex-1 lg:w-48 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"><option value="">Todas las categorías</option><option>Educativos</option><option>Acción</option><option>Mesa</option><option>Exterior</option><option>Bebés</option></select><select id="sortFilter" class="flex-1 lg:w-48 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"><option value="featured">Destacados</option><option value="low">Precio menor</option><option value="high">Precio mayor</option></select></div></div><div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div><div id="emptyState" class="hidden text-center py-16 text-slate-500">No encontramos juguetes con esos filtros. Prueba otra combinación.</div></section>
-  </main>
-  <footer class="bg-ink text-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row justify-between gap-6"><div><div class="display text-2xl">nube<span class="text-tangerine">.</span></div><p class="text-slate-400 text-sm mt-2">Pequeñas sorpresas, grandes sonrisas.</p></div><div class="text-sm text-slate-400 sm:text-right"><p>Atención: lun–sáb, 9:00–18:00</p><p class="mt-1">hola@jugueterianube.pe · Lima, Perú</p></div></div></footer>
-  <div id="modalRoot" class="hidden fixed inset-0 z-50 modal-backdrop p-4 items-center justify-center"></div>
-  <div id="drawerOverlay" class="hidden fixed inset-0 z-40 bg-slate-900/40"></div>
-  <aside id="cartDrawer" class="drawer closed fixed right-0 top-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"><div class="p-5 border-b flex items-center justify-between"><div><h2 class="display text-2xl">Tu carrito</h2><p id="cartSubtitle" class="text-sm text-slate-500">0 productos</p></div><button id="closeCart" class="w-10 h-10 rounded-full bg-slate-100 text-xl">×</button></div><div id="cartItems" class="flex-1 overflow-y-auto p-5"></div><div class="border-t p-5 bg-slate-50"><div class="flex justify-between text-sm mb-2"><span>Subtotal</span><strong id="cartSubtotal">S/ 0.00</strong></div><div class="flex justify-between text-sm mb-4"><span>Envío</span><span id="cartShipping">S/ 0.00</span></div><div class="flex justify-between text-lg font-bold mb-4"><span>Total</span><span id="cartTotal">S/ 0.00</span></div><button id="checkoutButton" class="w-full bg-yape text-white rounded-2xl py-4 font-bold disabled:opacity-40" disabled>Continuar al pago</button></div></aside>
-  <script src="js/app.js" defer></script>
-</body>
+
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-30">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3 sm:gap-4 min-w-0"
+      >
+        <a
+          href="#"
+          class="flex items-center gap-2 shrink-0"
+          aria-label="Juguetería Nube inicio"
+        >
+          <span
+            class="w-10 h-10 bg-brand text-white rounded-2xl grid place-items-center text-xl shadow-lg shadow-blue-200"
+            >✦</span
+          >
+          <span class="display text-2xl font-semibold tracking-tight"
+            >nube<span class="text-tangerine">.</span></span
+          >
+        </a>
+        <div class="hidden md:flex flex-1 max-w-xl mx-auto relative min-w-0">
+          <span class="absolute left-4 top-3.5 text-slate-400">⌕</span>
+          <input
+            id="search"
+            class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 pl-11 pr-4 text-sm"
+            placeholder="Busca juguetes, juegos o regalos..."
+          />
+        </div>
+        <button
+          id="cartButton"
+          class="relative ml-auto shrink-0 bg-ink text-white rounded-2xl px-4 py-3 font-semibold text-sm hover:bg-slate-700 transition"
+        >
+          🛒 <span class="hidden sm:inline">Mi carrito</span>
+          <span
+            id="cartCount"
+            class="absolute -top-2 -right-2 bg-tangerine text-white text-xs w-6 h-6 rounded-full grid place-items-center"
+            >0</span
+          >
+        </button>
+      </div>
+      <div class="md:hidden px-4 pb-4 relative">
+        <span class="absolute left-8 top-3 text-slate-400">⌕</span>
+        <input
+          id="searchMobile"
+          class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 pl-10 pr-4 text-sm"
+          placeholder="Buscar juguetes..."
+        />
+      </div>
+    </header>
+
+    <main class="overflow-x-hidden">
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+        <div
+          class="bg-gradient-to-br from-blue-50 via-white to-orange-50 rounded-[2rem] p-6 sm:p-12 overflow-hidden relative"
+        >
+          <div class="max-w-xl relative z-10">
+            <p class="text-brand font-bold text-sm mb-4">JUEGA SIN LÍMITES</p>
+            <h1
+              class="display text-4xl sm:text-6xl leading-[1.05] font-semibold mb-5"
+            >
+              Ideas que hacen crecer su mundo<span class="text-tangerine"
+                >.</span
+              >
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg mb-7 max-w-md">
+              Juguetes seleccionados para imaginar, descubrir y compartir
+              momentos increíbles.
+            </p>
+            <a
+              href="#catalogo"
+              class="inline-flex items-center gap-2 bg-brand hover:bg-blue-700 text-white font-bold rounded-2xl px-5 py-3 transition"
+            >
+              Ver colección <span>→</span>
+            </a>
+          </div>
+          <div
+            class="hidden sm:block absolute right-[-35px] bottom-[-45px] text-[220px] opacity-20 rotate-12 pointer-events-none select-none"
+          >
+            🧸
+          </div>
+          <div
+            class="hidden sm:block absolute right-[18%] top-10 text-5xl rotate-12 pointer-events-none select-none"
+          >
+            ✦
+          </div>
+          <div
+            class="hidden sm:block absolute right-8 top-20 text-3xl text-tangerine pointer-events-none select-none"
+          >
+            ●
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+        <div
+          class="flex flex-col lg:flex-row gap-5 items-start lg:items-center justify-between mb-7 min-w-0"
+        >
+          <div>
+            <p class="text-tangerine font-bold text-sm">PARA CADA AVENTURA</p>
+            <h2 class="display text-3xl sm:text-4xl font-semibold mt-1">
+              Encuentra su próximo favorito
+            </h2>
+          </div>
+
+          <div
+            class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 w-full lg:w-auto min-w-0"
+          >
+            <select
+              id="ageFilter"
+              class="min-w-0 w-full sm:w-44 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"
+            >
+              <option value="">Todas las edades</option>
+              <option value="0-2">0–2 años</option>
+              <option value="3-5">3–5 años</option>
+              <option value="6-9">6–9 años</option>
+              <option value="10+">+10 años</option>
+            </select>
+
+            <select
+              id="categoryFilter"
+              class="min-w-0 w-full sm:w-44 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"
+            >
+              <option value="">Todas las categorías</option>
+              <option>Educativos</option>
+              <option>Acción</option>
+              <option>Mesa</option>
+              <option>Exterior</option>
+              <option>Bebés</option>
+            </select>
+
+            <select
+              id="sortFilter"
+              class="col-span-2 sm:col-span-1 min-w-0 w-full sm:w-44 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"
+            >
+              <option value="featured">Destacados</option>
+              <option value="low">Precio menor</option>
+              <option value="high">Precio mayor</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          id="productGrid"
+          class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"
+        ></div>
+        <div id="emptyState" class="hidden text-center py-16 text-slate-500">
+          No encontramos juguetes con esos filtros. Prueba otra combinación.
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-ink text-white">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row justify-between gap-6"
+      >
+        <div>
+          <div class="display text-2xl">
+            nube<span class="text-tangerine">.</span>
+          </div>
+          <p class="text-slate-400 text-sm mt-2">
+            Pequeñas sorpresas, grandes sonrisas.
+          </p>
+        </div>
+        <div class="text-sm text-slate-400 sm:text-right">
+          <p>Atención: lun–sáb, 9:00–18:00</p>
+          <p class="mt-1">hola@jugueterianube.pe · Lima, Perú</p>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="modalRoot"
+      class="hidden fixed inset-0 z-50 modal-backdrop p-4 items-center justify-center"
+    ></div>
+    <div
+      id="drawerOverlay"
+      class="hidden fixed inset-0 z-40 bg-slate-900/40"
+    ></div>
+
+    <aside
+      id="cartDrawer"
+      class="drawer closed fixed right-0 top-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
+    >
+      <div class="p-5 border-b flex items-center justify-between">
+        <div>
+          <h2 class="display text-2xl">Tu carrito</h2>
+          <p id="cartSubtitle" class="text-sm text-slate-500">0 productos</p>
+        </div>
+        <button
+          id="closeCart"
+          class="w-10 h-10 rounded-full bg-slate-100 text-xl"
+        >
+          ×
+        </button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5"></div>
+      <div class="border-t p-5 bg-slate-50">
+        <div class="flex justify-between text-sm mb-2">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">S/ 0.00</strong>
+        </div>
+        <div class="flex justify-between text-sm mb-4">
+          <span>Envío</span>
+          <span id="cartShipping">S/ 0.00</span>
+        </div>
+        <div class="flex justify-between text-lg font-bold mb-4">
+          <span>Total</span>
+          <span id="cartTotal">S/ 0.00</span>
+        </div>
+        <button
+          id="checkoutButton"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl py-4 font-bold disabled:opacity-40 transition"
+          disabled
+        >
+          Cotizar por WhatsApp
+        </button>
+      </div>
+    </aside>
+
+    <script src="js/app.js" defer></script>
+  </body>
 </html>
