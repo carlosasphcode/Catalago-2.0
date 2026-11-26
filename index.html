@@ -3,255 +3,375 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Juguetería Nube — Juega, aprende, crece</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              ink: "#172033",
-              cloud: "#F8FAFC",
-              brand: "#2563EB",
-              tangerine: "#F97316",
-              yape: "#742284",
-            },
-            fontFamily: {
-              sans: ["Plus Jakarta Sans", "ui-sans-serif", "system-ui"],
-              display: ["Fredoka", "ui-sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
+    <title>Juguetería Nube | Juega, aprende, crece</title>
+    <meta
+      name="description"
+      content="Juguetería Nube: juguetes educativos, construcción, acción, mesa, exterior y bebés. Envío gratis en Lima desde S/ 150."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body class="bg-cloud">
-    <div class="bg-ink text-white text-center text-xs font-semibold py-2 px-4">
-      Envíos a todo el Perú · Delivery gratis en Lima desde S/ 150
+  <body>
+    <div class="topbar">
+      🚚 <strong>Envío GRATIS</strong> en Lima desde S/ 150 · Envíos a todo el
+      Perú
     </div>
 
-    <header class="bg-white border-b border-slate-100 sticky top-0 z-30">
-      <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3 sm:gap-4 min-w-0"
-      >
-        <a
-          href="#"
-          class="flex items-center gap-2 shrink-0"
-          aria-label="Juguetería Nube inicio"
+    <header>
+      <div class="container nav">
+        <a href="#" class="logo"
+          >✦
+          <span><span class="l1">nube</span><span class="l2">.</span></span></a
         >
-          <span
-            class="w-10 h-10 bg-brand text-white rounded-2xl grid place-items-center text-xl shadow-lg shadow-blue-200"
-            >✦</span
-          >
-          <span class="display text-2xl font-semibold tracking-tight"
-            >nube<span class="text-tangerine">.</span></span
-          >
-        </a>
-        <div class="hidden md:flex flex-1 max-w-xl mx-auto relative min-w-0">
-          <span class="absolute left-4 top-3.5 text-slate-400">⌕</span>
-          <input
-            id="search"
-            class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 pl-11 pr-4 text-sm"
-            placeholder="Busca juguetes, juegos o regalos..."
-          />
+        <ul class="menu" id="menu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#categorias">Categorías</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#ofertas">Ofertas</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="search">
+            🔍<input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar juguetes..."
+            />
+          </div>
+          <button class="icon-btn" id="favBtn" aria-label="Favoritos">
+            ❤️<span class="badge" id="favCount">0</span>
+          </button>
+          <button class="icon-btn" id="cartBtn" aria-label="Carrito">
+            🛒<span class="badge" id="cartCount">0</span>
+          </button>
+          <button class="icon-btn burger" id="burger" aria-label="Menú">
+            ☰
+          </button>
         </div>
-        <button
-          id="cartButton"
-          class="relative ml-auto shrink-0 bg-ink text-white rounded-2xl px-4 py-3 font-semibold text-sm hover:bg-slate-700 transition"
-        >
-          🛒 <span class="hidden sm:inline">Mi carrito</span>
-          <span
-            id="cartCount"
-            class="absolute -top-2 -right-2 bg-tangerine text-white text-xs w-6 h-6 rounded-full grid place-items-center"
-            >0</span
-          >
-        </button>
-      </div>
-      <div class="md:hidden px-4 pb-4 relative">
-        <span class="absolute left-8 top-3 text-slate-400">⌕</span>
-        <input
-          id="searchMobile"
-          class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 pl-10 pr-4 text-sm"
-          placeholder="Buscar juguetes..."
-        />
       </div>
     </header>
 
-    <main class="overflow-x-hidden">
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
-        <div
-          class="bg-gradient-to-br from-blue-50 via-white to-orange-50 rounded-[2rem] p-6 sm:p-12 overflow-hidden relative"
-        >
-          <div class="max-w-xl relative z-10">
-            <p class="text-brand font-bold text-sm mb-4">JUEGA SIN LÍMITES</p>
-            <h1
-              class="display text-4xl sm:text-6xl leading-[1.05] font-semibold mb-5"
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="reveal">
+          <span class="hero-tag">✦ JUEGA SIN LÍMITES</span>
+          <h1>
+            Ideas que hacen <span class="hl">crecer</span> su mundo<span
+              style="color: var(--tangerine)"
+              >.</span
             >
-              Ideas que hacen crecer su mundo<span class="text-tangerine"
-                >.</span
-              >
-            </h1>
-            <p class="text-slate-600 text-base sm:text-lg mb-7 max-w-md">
-              Juguetes seleccionados para imaginar, descubrir y compartir
-              momentos increíbles.
-            </p>
-            <a
-              href="#catalogo"
-              class="inline-flex items-center gap-2 bg-brand hover:bg-blue-700 text-white font-bold rounded-2xl px-5 py-3 transition"
-            >
-              Ver colección <span>→</span>
-            </a>
-          </div>
-          <div
-            class="hidden sm:block absolute right-[-35px] bottom-[-45px] text-[220px] opacity-20 rotate-12 pointer-events-none select-none"
-          >
-            🧸
-          </div>
-          <div
-            class="hidden sm:block absolute right-[18%] top-10 text-5xl rotate-12 pointer-events-none select-none"
-          >
-            ✦
-          </div>
-          <div
-            class="hidden sm:block absolute right-8 top-20 text-3xl text-tangerine pointer-events-none select-none"
-          >
-            ●
-          </div>
-        </div>
-      </section>
-
-      <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-        <div
-          class="flex flex-col lg:flex-row gap-5 items-start lg:items-center justify-between mb-7 min-w-0"
-        >
-          <div>
-            <p class="text-tangerine font-bold text-sm">PARA CADA AVENTURA</p>
-            <h2 class="display text-3xl sm:text-4xl font-semibold mt-1">
-              Encuentra su próximo favorito
-            </h2>
-          </div>
-
-          <div
-            class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 w-full lg:w-auto min-w-0"
-          >
-            <select
-              id="ageFilter"
-              class="min-w-0 w-full sm:w-44 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"
-            >
-              <option value="">Todas las edades</option>
-              <option value="0-2">0–2 años</option>
-              <option value="3-5">3–5 años</option>
-              <option value="6-9">6–9 años</option>
-              <option value="10+">+10 años</option>
-            </select>
-
-            <select
-              id="categoryFilter"
-              class="min-w-0 w-full sm:w-44 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"
-            >
-              <option value="">Todas las categorías</option>
-              <option>Educativos</option>
-              <option>Acción</option>
-              <option>Mesa</option>
-              <option>Exterior</option>
-              <option>Bebés</option>
-            </select>
-
-            <select
-              id="sortFilter"
-              class="col-span-2 sm:col-span-1 min-w-0 w-full sm:w-44 bg-white border border-slate-200 rounded-xl px-3 py-3 text-sm"
-            >
-              <option value="featured">Destacados</option>
-              <option value="low">Precio menor</option>
-              <option value="high">Precio mayor</option>
-            </select>
-          </div>
-        </div>
-
-        <div
-          id="productGrid"
-          class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"
-        ></div>
-        <div id="emptyState" class="hidden text-center py-16 text-slate-500">
-          No encontramos juguetes con esos filtros. Prueba otra combinación.
-        </div>
-      </section>
-    </main>
-
-    <footer class="bg-ink text-white">
-      <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row justify-between gap-6"
-      >
-        <div>
-          <div class="display text-2xl">
-            nube<span class="text-tangerine">.</span>
-          </div>
-          <p class="text-slate-400 text-sm mt-2">
-            Pequeñas sorpresas, grandes sonrisas.
+          </h1>
+          <p>
+            Juguetes seleccionados para imaginar, descubrir y compartir momentos
+            increíbles en familia. Calidad, diversión y cotización directa por
+            WhatsApp.
           </p>
+          <div class="hero-btns">
+            <a href="#productos" class="btn btn-primary">Ver productos →</a>
+            <a href="#categorias" class="btn btn-outline">Ver categorías</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>Lima y Perú</b>Cobertura de envío</div>
+            <div><b>Desde S/ 29.90</b>Precios accesibles</div>
+            <div><b>WhatsApp</b>Cotización directa</div>
+          </div>
         </div>
-        <div class="text-sm text-slate-400 sm:text-right">
-          <p>Atención: lun–sáb, 9:00–18:00</p>
-          <p class="mt-1">hola@jugueterianube.pe · Lima, Perú</p>
+        <div class="hero-visual">
+          <div class="blob"></div>
+          <span class="toy-float t1">🧸</span>
+          <span class="toy-float t2">🧲</span>
+          <span class="toy-float t3">🧩</span>
+          <span class="toy-float t4">🦖</span>
+          <span class="toy-float t5">✦</span>
         </div>
+      </div>
+    </section>
+
+    <div class="container features">
+      <div class="features-grid reveal">
+        <div class="feature">
+          <div class="ico" style="background: #dbeafe">🚚</div>
+          <div>
+            <h4>Lima Metropolitana</h4>
+            <p>S/ 12 (gratis desde S/ 150)</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="ico" style="background: #d9f6f3">📦</div>
+          <div>
+            <h4>Provincias</h4>
+            <p>Envíos a todo el Perú (S/ 25)</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="ico" style="background: #fff3cc">💬</div>
+          <div>
+            <h4>Cotización rápida</h4>
+            <p>Envía tu pedido a WhatsApp</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="ico" style="background: #ece0fd">🧸</div>
+          <div>
+            <h4>Todas las edades</h4>
+            <p>De 0–2 años hasta +10 años</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>Explora</span>
+          <h2>Compra por categoría</h2>
+        </div>
+        <div class="cat-grid">
+          <div
+            class="cat reveal"
+            data-cat="Educativos"
+            style="background: #dbeafe; color: var(--primary)"
+          >
+            <span class="emoji">🧪</span>
+            <h3>Educativos</h3>
+            <small>Aprender jugando</small>
+          </div>
+          <div
+            class="cat reveal"
+            data-cat="Acción"
+            style="background: #ffedd5; color: var(--tangerine)"
+          >
+            <span class="emoji">🏎️</span>
+            <h3>Acción</h3>
+            <small>Pistas y aventura</small>
+          </div>
+          <div
+            class="cat reveal"
+            data-cat="Mesa"
+            style="background: #d1fae5; color: #059669"
+          >
+            <span class="emoji">🧩</span>
+            <h3>Mesa</h3>
+            <small>En familia</small>
+          </div>
+          <div
+            class="cat reveal"
+            data-cat="Exterior"
+            style="background: #fce7f3; color: #db2777"
+          >
+            <span class="emoji">🌈</span>
+            <h3>Exterior</h3>
+            <small>Al aire libre</small>
+          </div>
+          <div
+            class="cat reveal"
+            data-cat="Bebés"
+            style="background: #fef9c3; color: #ca8a04"
+          >
+            <span class="emoji">🌟</span>
+            <h3>Bebés</h3>
+            <small>Primeros pasos</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="productos">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>Lo más pedido</span>
+          <h2>Juguetes favoritos</h2>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-f="todos">Todos</button>
+          <button class="filter" data-f="Educativos">Educativos</button>
+          <button class="filter" data-f="Acción">Acción</button>
+          <button class="filter" data-f="Mesa">Mesa</button>
+          <button class="filter" data-f="Exterior">Exterior</button>
+          <button class="filter" data-f="Bebés">Bebés</button>
+        </div>
+        <div class="prod-grid" id="prodGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="ofertas">
+      <div class="container">
+        <div class="promo reveal">
+          <div>
+            <h2>Promos especiales: hasta -30% 🎉</h2>
+            <p>
+              Arma tu carrito con tus juguetes favoritos y envíanos tu
+              cotización por WhatsApp antes de que termine el contador.
+            </p>
+            <div class="countdown">
+              <div><b id="d">00</b><small>Días</small></div>
+              <div><b id="h">00</b><small>Horas</small></div>
+              <div><b id="m">00</b><small>Min</small></div>
+              <div><b id="s">00</b><small>Seg</small></div>
+            </div>
+            <a href="#productos" class="btn btn-primary">Ver ofertas →</a>
+          </div>
+          <div class="promo-visual">🎁</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="opiniones" style="padding-top: 0">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>Opiniones</span>
+          <h2>Familias que confían en nosotros</h2>
+        </div>
+        <div class="testi-grid">
+          <div class="testi reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              "Super práctico armar el pedido en la web y mandarlo por WhatsApp.
+              Nos confirmaron stock al toque y llegó bien cuidado."
+            </p>
+            <div class="author">
+              <div class="avatar" style="background: var(--primary)">LM</div>
+              <div><b>Laura Martínez</b><small>Miraflores, Lima</small></div>
+            </div>
+          </div>
+          <div class="testi reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              "El kit magnético y el laboratorio de slime les encantaron. Buenos
+              precios y atención muy amable para coordinar el pago."
+            </p>
+            <div class="author">
+              <div class="avatar" style="background: var(--secondary)">JR</div>
+              <div><b>Javier Ruiz</b><small>San Borja, Lima</small></div>
+            </div>
+          </div>
+          <div class="testi reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              "Pedimos juegos para regalo y todo llegó a tiempo. Muy buena
+              variedad por edades y fácil de ver desde el celular."
+            </p>
+            <div class="author">
+              <div class="avatar" style="background: var(--purple)">CG</div>
+              <div><b>Carmen García</b><small>Arequipa</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="brands">
+      <div class="container">
+        <span>KidPlay</span><span>BrickWorld</span><span>FunFactory</span
+        ><span>TinyStars</span><span>EduToys</span><span>HappyKids</span>
+      </div>
+    </div>
+
+    <section class="section" style="padding-bottom: 0">
+      <div class="container">
+        <div class="newsletter reveal">
+          <h2>¡Únete al club Nube! 💌</h2>
+          <p>
+            Déjanos tu correo para enterarte de nuevos ingresos de juguetes y
+            promociones de temporada.
+          </p>
+          <form class="nl-form" id="nlForm">
+            <input type="email" placeholder="Tu correo electrónico" required />
+            <button class="btn btn-primary" type="submit">Suscribirme</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contacto">
+      <div class="container foot-grid">
+        <div>
+          <a href="#" class="logo" style="color: #fff"
+            >✦
+            <span
+              ><span class="l1" style="color: #fff">nube</span
+              ><span class="l2">.</span></span
+            ></a
+          >
+          <p style="margin-top: 14px">
+            Pequeñas sorpresas, grandes sonrisas. Juguetes seleccionados para
+            acompañar cada etapa.
+          </p>
+          <div class="socials">
+            <a href="#">f</a><a href="#">in</a><a href="#">ig</a
+            ><a href="#">yt</a>
+          </div>
+        </div>
+        <div>
+          <h4>Tienda</h4>
+          <ul>
+            <li><a href="#categorias">Categorías</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Envíos</h4>
+          <ul>
+            <li><a href="#productos">Lima: S/ 12 (gratis desde S/ 150)</a></li>
+            <li><a href="#productos">Provincias: S/ 25</a></li>
+            <li><a href="#contacto">Coordinación por WhatsApp</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>📍 Lima, Perú</li>
+            <li>📞 +51 913 449 186</li>
+            <li>✉️ hola@jugueterianube.pe</li>
+            <li>🕘 Lun–Sáb: 9:00 – 18:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">
+        © <span id="year"></span> Juguetería Nube. Todos los derechos
+        reservados.
       </div>
     </footer>
 
-    <div
-      id="modalRoot"
-      class="hidden fixed inset-0 z-50 modal-backdrop p-4 items-center justify-center"
-    ></div>
-    <div
-      id="drawerOverlay"
-      class="hidden fixed inset-0 z-40 bg-slate-900/40"
-    ></div>
-
-    <aside
-      id="cartDrawer"
-      class="drawer closed fixed right-0 top-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
-    >
-      <div class="p-5 border-b flex items-center justify-between">
-        <div>
-          <h2 class="display text-2xl">Tu carrito</h2>
-          <p id="cartSubtitle" class="text-sm text-slate-500">0 productos</p>
-        </div>
-        <button
-          id="closeCart"
-          class="w-10 h-10 rounded-full bg-slate-100 text-xl"
-        >
-          ×
-        </button>
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart" id="cart">
+      <div class="cart-head">
+        <h3>Tu carrito 🛒</h3>
+        <button class="icon-btn" id="closeCart" aria-label="Cerrar">✕</button>
       </div>
-      <div id="cartItems" class="flex-1 overflow-y-auto p-5"></div>
-      <div class="border-t p-5 bg-slate-50">
-        <div class="flex justify-between text-sm mb-2">
-          <span>Subtotal</span>
-          <strong id="cartSubtotal">S/ 0.00</strong>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-foot">
+        <div id="shipMsg" style="font-size: 0.9rem; font-weight: 700"></div>
+        <div class="progress"><div id="shipBar"></div></div>
+        <div class="row">
+          <span>Subtotal</span><span id="subtotal">S/ 0.00</span>
         </div>
-        <div class="flex justify-between text-sm mb-4">
-          <span>Envío</span>
-          <span id="cartShipping">S/ 0.00</span>
+        <div class="row">
+          <span>Envío (Lima)</span><span id="shipping">—</span>
         </div>
-        <div class="flex justify-between text-lg font-bold mb-4">
-          <span>Total</span>
-          <span id="cartTotal">S/ 0.00</span>
+        <div class="row total">
+          <span>Total estimado</span><span id="total">S/ 0.00</span>
         </div>
         <button
+          class="btn btn-whatsapp"
           id="checkoutButton"
-          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl py-4 font-bold disabled:opacity-40 transition"
+          style="margin-top: 12px"
           disabled
         >
           Cotizar por WhatsApp
         </button>
       </div>
     </aside>
+
+    <div class="modal-bg" id="modalRoot"></div>
+    <div class="toast" id="toast"></div>
 
     <script src="js/app.js" defer></script>
   </body>
